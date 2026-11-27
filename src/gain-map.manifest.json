@@ -4,7 +4,7 @@
   "module": "gain-map",
   "colorDependency": {
     "specifier": "https://cdn.urania-libs.com/set/c99f3c88dc390b9a/sandom-color/",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "manifest": "src/color.manifest.json",
     "components": [
       "color-abi.watpart",
