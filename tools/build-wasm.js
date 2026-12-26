@@ -1,4 +1,5 @@
 import { assembleWat } from "./wat-assembler/assemble.js";
+import { assertGuardedCallsBranch } from "./guarded-calls.js";
 
 const root = new URL("../", import.meta.url);
 const sourceDirectory = new URL("src/", root);
@@ -141,6 +142,9 @@ for (const { component, color } of expandedComponents) {
   componentTexts.push(text.endsWith("\n") ? text : `${text}\n`);
 }
 const aggregate = `(module\n${componentTexts.join("")}\n)\n`;
+// The check that a call which needs a value nonzero is a branch on the
+// value (tools/guarded-calls.js, a copy of Sandom's build tool).
+assertGuardedCallsBranch(aggregate, "gain-map.wat");
 const sourceDigest = await digest(JSON.stringify({
   manifest: JSON.parse(manifestText),
   components: componentRecords,
